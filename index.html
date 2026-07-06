@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Temperature Converter Pro</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="background">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+
+            <div class="logo">
+
+                <i class="fa-solid fa-temperature-three-quarters"></i>
+
+                <div>
+                    <h1>Temperature Converter</h1>
+                    <p>Fast • Accurate • Responsive</p>
+                </div>
+
+            </div>
+
+            <!-- Dark Mode Button -->
+            <button id="themeToggle">
+
+                <i class="fa-solid fa-moon"></i>
+
+            </button>
+
+        </header>
+
+        <!-- Converter Card -->
+        <section class="converter-card">
+
+            <h2>Convert Temperature</h2>
+
+            <p class="subtitle">
+                Convert Celsius, Fahrenheit and Kelvin instantly.
+            </p>
+
+            <!-- Temperature Input -->
+            <div class="input-group">
+
+                <label for="temperature">
+                    Enter Temperature
+                </label>
+
+                <input
+                    type="number"
+                    id="temperature"
+                    placeholder="Example : 25"
+                    step="any">
+
+            </div>
+
+            <!-- Input Unit -->
+            <div class="input-group">
+
+                <label for="inputUnit">
+                    Input Unit
+                </label>
+
+                <select id="inputUnit">
+
+                    <option value="celsius">
+                        Celsius (°C)
+                    </option>
+
+                    <option value="fahrenheit">
+                        Fahrenheit (°F)
+                    </option>
+
+                    <option value="kelvin">
+                        Kelvin (K)
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Output Unit -->
+            <div class="input-group">
+
+                <label for="outputUnit">
+                    Convert To
+                </label>
+
+                <select id="outputUnit">
+
+                    <option value="all">
+                        All Units
+                    </option>
+
+                    <option value="celsius">
+                        Celsius
+                    </option>
+
+                    <option value="fahrenheit">
+                        Fahrenheit
+                    </option>
+
+                    <option value="kelvin">
+                        Kelvin
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+
+                <button id="convertBtn">
+
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                    Convert
+
+                </button>
+
+                <button id="clearBtn">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Clear
+
+                </button>
+
+            </div>            <!-- Error Message -->
+            <div class="message-box">
+
+                <p id="errorMessage" class="error-message"></p>
+
+            </div>
+
+            <!-- Result Section -->
+            <section class="result-section">
+
+                <h3>
+                    <i class="fa-solid fa-chart-line"></i>
+                    Conversion Result
+                </h3>
+
+                <div class="result-cards">
+
+                    <!-- Celsius -->
+                    <div class="result-card">
+
+                        <h4>Celsius</h4>
+
+                        <p id="celsiusResult">
+                            --
+                        </p>
+
+                    </div>
+
+                    <!-- Fahrenheit -->
+                    <div class="result-card">
+
+                        <h4>Fahrenheit</h4>
+
+                        <p id="fahrenheitResult">
+                            --
+                        </p>
+
+                    </div>
+
+                    <!-- Kelvin -->
+                    <div class="result-card">
+
+                        <h4>Kelvin</h4>
+
+                        <p id="kelvinResult">
+                            --
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="extra-buttons">
+
+                <button id="copyBtn">
+
+                    <i class="fa-regular fa-copy"></i>
+
+                    Copy Result
+
+                </button>
+
+                <button id="swapBtn">
+
+                    <i class="fa-solid fa-repeat"></i>
+
+                    Swap Unit
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Conversion History -->
+        <section class="history-card">
+
+            <div class="history-header">
+
+                <h2>
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    Conversion History
+
+                </h2>
+
+                <button id="clearHistory">
+
+                    Clear History
+
+                </button>
+
+            </div>
+
+            <ul id="historyList">
+
+                <li class="empty-history">
+
+                    No conversions yet.
+
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+
+            <p>
+
+                Built with ❤️ using HTML, CSS & JavaScript
+
+            </p>
+
+            <p id="currentDateTime"></p>
+
+        </footer>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+
+        Result copied successfully!
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
